@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sunnyside-breakfast",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "observability": { "enabled": true },
+
+  // API lives on its own subdomain. The Custom Domain creates its own DNS record + certificate.
+  "routes": [{ "pattern": "sunnyside-breakfast.isaacstanek.com", "custom_domain": true }],
+  "workers_dev": false,
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sunnyside-breakfast-db",
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Websites allowed to call the API from the browser (CORS).
+  // Production frontend + local dev servers (ng serve on 4200, wrangler dev on 8788).
+  "vars": {
+    "ALLOWED_ORIGINS": "https://sunnyside.isaacstanek.com,http://localhost:4200,http://localhost:8788"
+  }
+}
