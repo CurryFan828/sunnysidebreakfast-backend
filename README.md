@@ -59,15 +59,21 @@ Don't edit an existing migration. Add a new file instead, e.g. `migrations/0002_
 npx wrangler d1 migrations create sunnyside-breakfast-db add_bagels
 ```
 
-Test it with `npm run db:migrate:local`. On deploy, the workflow applies it to the live DB.
+Test it with `npm run db:migrate:local`. Then apply it to the live database yourself; auto-deploy doesn't do this step:
+
+```bash
+npx wrangler login          # if not already logged in
+npm run db:migrate:remote
+```
 
 ## Deploying
 
 Every push to `main` triggers GitHub Actions (`.github/workflows/deploy.yml`), which:
 
 1. installs dependencies and typechecks
-2. applies new D1 migrations to the live database (`--remote`)
-3. deploys the Worker
+2. deploys the Worker
+
+Database migrations are **not** applied automatically (see "Changing the menu / database" above).
 
 The workflow uses the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 Manual deploy: `npm run db:migrate:remote && npm run deploy`.
