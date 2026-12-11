@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "sunnyside-breakfast-db",
-      "database_id": "REPLACE_WITH_D1_ID",
+      "database_id": "28a928af-e9e0-4c90-b901-adc166bd7039",
       "migrations_dir": "migrations"
     }
   ],
