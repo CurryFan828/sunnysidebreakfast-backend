@@ -1,6 +1,6 @@
 # SunnySide Breakfast — API (backend)
 
-The backend for [SunnySide Breakfast](https://sunnyside.isaacstanek.com). It's a small
+The backend for [SunnySide Breakfast](https://sunnysidebreakfast.isaacstanek.com). It's a small
 [Cloudflare Worker](https://developers.cloudflare.com/workers/) written in TypeScript that serves the
 menu from a [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite) database.
 
